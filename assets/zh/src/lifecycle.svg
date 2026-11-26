@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="652" viewBox="0 0 1200 652" role="img" aria-labelledby="t d">
-<title id="t">finding-unknowns 的运行方式</title><desc id="d">除琐碎请求外，助手在做改动之前先列出地图（fu:before），然后结束这一轮，等你回复。回复“继续”即采纳建议答案，回复纠正则计划随之调整。说“直接做”则不结束这一轮，按建议答案先做可逆的部分并列出，只有不可逆操作仍要等待。之后开始执行，只在范围变化、前提失效以致任务改变或不可逆操作时停下，不可逆操作要等你明确同意才执行（笼统的“继续”不算），副本上也不试跑，最后说明地图上的变化（fu:after）。回顾只在你要求时进行。你不说“保存”，什么都不写入磁盘。</desc>
+<title id="t">finding-unknowns 的运行方式</title><desc id="d">除琐碎请求外，助手在做改动之前先列出地图（fu:before），然后停顿：需要你定的事以点选问题的形式出现，建议答案排在第一项（没有点选问题时，这一轮结束，等你回复，回复“继续”即采纳建议答案）；回复纠正则计划随之调整。说“直接做”则不结束这一轮，按建议答案先做可逆的部分并列出，只有不可逆操作仍要等待。之后开始执行，只在范围变化、前提失效以致任务改变或不可逆操作时停下，不可逆操作要等你明确同意才执行（点选“执行一次”或点明这一步才算，笼统的“继续”不算），副本上也不试跑，最后说明地图上的变化（fu:after）。回顾只在你要求时进行。你不说“保存”，什么都不写入磁盘。</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D97757"/></marker>
 <marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B1ADA1"/></marker>
@@ -17,9 +17,9 @@
 <circle cx="57" cy="160" r="4.5" fill="#D97757"/><path d="M49 172a8 7 0 0 1 16 0z" fill="#D97757"/>
 <text x="74" y="169" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#141413" font-weight="700">你：在需求里写上猜测</text>
 <path d="M148.0 178L148.0 192" stroke="#141413" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
-<rect x="279" y="150" width="170" height="28" rx="14" fill="#F5DDD1" stroke="#D97757" stroke-width="1.2"/>
-<circle cx="296" cy="160" r="4.5" fill="#D97757"/><path d="M288 172a8 7 0 0 1 16 0z" fill="#D97757"/>
-<text x="313" y="169" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#141413" font-weight="700">你：回复“继续”或纠正</text>
+<rect x="298" y="150" width="132" height="28" rx="14" fill="#F5DDD1" stroke="#D97757" stroke-width="1.2"/>
+<circle cx="315" cy="160" r="4.5" fill="#D97757"/><path d="M307 172a8 7 0 0 1 16 0z" fill="#D97757"/>
+<text x="332" y="169" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#141413" font-weight="700">你：点选或纠正</text>
 <path d="M364.0 178L364.0 192" stroke="#141413" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
 <rect x="754" y="150" width="170" height="28" rx="14" fill="#F5DDD1" stroke="#D97757" stroke-width="1.2"/>
 <circle cx="771" cy="160" r="4.5" fill="#D97757"/><path d="M763 172a8 7 0 0 1 16 0z" fill="#D97757"/>
@@ -37,12 +37,12 @@
 <path d="M258 352L274 352" stroke="#D97757" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
 <rect x="276" y="192" width="176" height="340" rx="12" fill="#F5DDD1" stroke="#D97757" stroke-width="1.5" filter="url(#sh)"/>
 <path d="M276 204a12 12 0 0 1 12 -12h152a12 12 0 0 1 12 12v12H276z" fill="#141413"/>
-<text x="364.0" y="208.5" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#FAF9F5" font-weight="700" text-anchor="middle">这一轮结束</text>
+<text x="364.0" y="208.5" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#FAF9F5" font-weight="700" text-anchor="middle">等你回答</text>
 <text x="294" y="244" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" fill="#141413" font-weight="700">停顿</text>
 <path d="M454 352L470 352" stroke="#D97757" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
 <rect x="472" y="192" width="216" height="340" rx="12" fill="#F0EEE6" stroke="#E3DFD3" stroke-width="1" filter="url(#sh)"/>
 <path d="M472 204a12 12 0 0 1 12 -12h192a12 12 0 0 1 12 12v12H472z" fill="#788C5D"/>
-<text x="580.0" y="208.5" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#FAF9F5" font-weight="700" text-anchor="middle">你回复后</text>
+<text x="580.0" y="208.5" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#FAF9F5" font-weight="700" text-anchor="middle">你回答后</text>
 <text x="490" y="244" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="21" fill="#141413" font-weight="700">执行</text>
 <path d="M690 352L706 352" stroke="#D97757" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
 <rect x="708" y="192" width="216" height="340" rx="12" fill="#F0EEE6" stroke="#E3DFD3" stroke-width="1" filter="url(#sh)"/>
@@ -76,10 +76,10 @@
 <text x="98" y="477" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5E5D59">最多三条</text>
 <text x="58" y="498" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#C15F3C" font-weight="700">我的预期……；若……则我错了</text>
 <text x="58" y="516" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5E5D59">我的判断，以及什么能证明它错</text>
-<text x="294" y="280" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#141413" font-weight="600">你回复之后，</text>
+<text x="294" y="280" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#141413" font-weight="600">你回答之后，</text>
 <text x="294" y="299" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#141413" font-weight="600">工作才开始。</text>
 <rect x="288" y="328" width="152" height="70" rx="10" fill="#FFFFFF" stroke="#788C5D" stroke-width="1.2"/>
-<text x="300" y="348" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#788C5D" font-weight="700">回复“继续”</text>
+<text x="300" y="348" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#788C5D" font-weight="700">点选或回复“继续”</text>
 <text x="300" y="367" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5E5D59">即采纳</text>
 <text x="300" y="384" font-family="Noto Sans SC, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5E5D59">建议答案</text>
 <rect x="288" y="406" width="152" height="70" rx="10" fill="#FFFFFF" stroke="#D97757" stroke-width="1.2" stroke-dasharray="4 3"/>

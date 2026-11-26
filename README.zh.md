@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/zh/hero.svg" alt="finding-unknowns v6.0.0：看清自己知道什么、不知道什么，只凭证据更新这张地图。终端卡片依次显示修复一个错误时的 fu:before（原话引用的预期，一条被推翻的前提，一个需要你定并附建议答案的问题）、你的回复“继续”，以及 fu:after（检查没有证明的、仍然未知的）" width="100%">
+  <img src="assets/zh/hero.svg" alt="finding-unknowns v6.1.0：看清自己知道什么、不知道什么，只凭证据更新这张地图。终端卡片依次显示修复一个错误时的 fu:before（原话引用的预期，一条被推翻的前提，一个需要你定并附建议答案的问题）、你的回复“继续”，以及 fu:after（检查没有证明的、仍然未知的）" width="100%">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Claude_Code-Plugin-D97757?style=for-the-badge&labelColor=F0EEE6" alt="Claude Code 插件">
-  <img src="https://img.shields.io/badge/version-6.0.0-C15F3C?style=for-the-badge&labelColor=F0EEE6" alt="版本 6.0.0">
+  <img src="https://img.shields.io/badge/version-6.1.0-C15F3C?style=for-the-badge&labelColor=F0EEE6" alt="版本 6.1.0">
   <img src="https://img.shields.io/badge/status-released-B8860B?style=for-the-badge&labelColor=F0EEE6" alt="状态：已发布">
   <img src="https://img.shields.io/badge/license-MIT-788C5D?style=for-the-badge&labelColor=F0EEE6" alt="MIT 许可证">
 </p>
 
 <p align="center"><strong>看清自己知道什么、不知道什么，只凭证据更新这张地图。</strong></p>
 
-<p align="center"><em>6.0.0 正式版（<code>v6.0.0</code>）</em></p>
+<p align="center"><em>6.1.0 正式版（<code>v6.1.0</code>）</em></p>
 
 <p align="center">
   <a href="#输出示例">示例</a> ·
@@ -26,13 +26,13 @@
 
 ---
 
-做有分量的改动之前，助手先给出 `fu:before`：一张简短的地图，列出这项工作依据什么、还有哪些问题没解决，然后结束这一轮。你回复之后才开工，收尾时给出 `fu:after`，说明地图上哪些地方变了。两个区块都是终端里的嵌套列表，见[输出示例](#输出示例)。
+做有分量的改动之前，助手先给出 `fu:before`：一张简短的地图，列出这项工作依据什么、还有哪些问题没解决。随后，需要你定的事以可点选的问题出现，建议答案排在第一项，每个问题点一下就算回答。你回答之后才开工，收尾时给出 `fu:after`，说明地图上哪些地方变了。两个区块都是终端里的嵌套列表，见[输出示例](#输出示例)。没有点选问题时，这一轮照旧结束，打字回复即可。
 
 它由两部分组成：写进 `CLAUDE.md` 的一段常驻文字（英文，140 词），以及一个可选的技能和两个命令。没有钩子，没有子代理；你不说“保存”，就不往磁盘写任何东西。
 
 代价是每个有分量的任务多一轮来回。在需求里写上“直接做”或“Just do it”，助手就不再等待：按建议答案先做可逆的部分，并列出用了哪些答案；只有不可逆操作仍要等你明确同意，笼统的“go ahead”或“继续”不算。措辞测试里，即使写了“直接做”，前提失效仍可能让助手停下（详见[运行方式](#运行方式)）。
 
-**测到什么程度。** 发布版文字只经过事先登记的措辞测试：用户是模拟的，只用了一个模型，每个任务测 3 次。事先登记的 12 项条件中有 1 项没有通过：写了“直接做”时，在第一轮就做完可逆部分的次数不够。6.0.0 仍然照此发布，而且发布之前没有做原定先做的两项检查：一周的日常使用，以及与它所取代的 82 词版文字的比较。所以它没有和 82 词版文字比较过，也没有人测量过它能否帮助人学到东西。具体数字见 [docs/EVIDENCE.zh.md](docs/EVIDENCE.zh.md#已知局限)。
+**测到什么程度。** 6.1.0 发布的点选版文字没有经过任何测试：它由 6.0.0 的发布版文字改写而来，所有回复都改走点选问题，这种交互还没有评测检验过。发布版文字只经过事先登记的措辞测试：用户是模拟的，只用了一个模型，每个任务测 3 次。事先登记的 12 项条件中有 1 项没有通过：写了“直接做”时，在第一轮就做完可逆部分的次数不够。6.0.0 仍然照此发布，而且发布之前没有做原定先做的两项检查：一周的日常使用，以及与它所取代的 82 词版文字的比较。所以它没有和 82 词版文字比较过，也没有人测量过它能否帮助人学到东西。具体数字见 [docs/EVIDENCE.zh.md](docs/EVIDENCE.zh.md#已知局限)。
 
 安装方法：把常驻文字贴进 `CLAUDE.md`，或者运行 `install.sh`，见[安装](#安装)。
 
@@ -56,7 +56,7 @@ fu:before · 修复 /export 的 500 错误
 - 我的预期：主要是大账户超时；若小账户导出也失败，则我错了
 ```
 
-你回复“继续”，也就采纳了空字段不改的建议。工作随后进行，最后输出：
+接着，空字段的问题以点选问题的形式出现，第一项就是“不改”。你点选这一项即可；没有点选问题时，回复“继续”同样算采纳这条建议。工作随后进行，最后输出：
 
 ```
 fu:after · 修复 /export 的 500 错误
@@ -97,7 +97,7 @@ fu:before · 为事件分析选择存储
 - 我的预期：按月分区的 Postgres 足以支撑 90 天；若最慢的看板查询在 90 天数据副本上超过 2 秒，则我错了
 ```
 
-你回复“继续”，也就采纳了“只有 Postgres 在实测中达不到要求时才接受”的建议。工作随后进行，最后输出：
+你点选第一项，也就采纳了“只有 Postgres 在实测中达不到要求时才接受”的建议。工作随后进行，最后输出：
 
 ```
 fu:after · 为事件分析选择存储
@@ -123,7 +123,7 @@ fu:after · 为事件分析选择存储
   <img src="assets/zh/quadrants.svg" alt="四个象限：已知的已知（你依据的）、已知的未知（说得出来的问题）、未知的已知（你知道却没说的）、未知的未知（你没想到要问的）；fu:before 展示这张地图，fu:after 说明哪些有了变化" width="88%">
 </p>
 
-你每天都把工作和决定交给助手。每交接一次，你可能多知道一些，也可能在没有察觉的情况下，让助手的输出替代了自己的判断。finding-unknowns 只盯住一样东西：**你自己的地图，上面标着你知道什么、不知道什么。** 做有分量的改动之前，助手先给出这张地图，等你回复一次；做完之后，再说明地图上哪些地方变了。
+你每天都把工作和决定交给助手。每交接一次，你可能多知道一些，也可能在没有察觉的情况下，让助手的输出替代了自己的判断。finding-unknowns 只盯住一样东西：**你自己的地图，上面标着你知道什么、不知道什么。** 做有分量的改动之前，助手先给出这张地图，等你回答一次；做完之后，再说明地图上哪些地方变了。
 
 未知项总落在四个位置之一，每一类的处理办法不同：
 
@@ -139,41 +139,43 @@ fu:after · 为事件分析选择存储
 ## 运行方式
 
 <p align="center">
-  <img src="assets/zh/lifecycle.svg" alt="运行方式：做任何改动之前，fu:before 列出四个象限和双方的预期；随后是停顿：这一轮结束，你回复之后工作才开始（回复“继续”即采纳建议答案；说“直接做”则不停顿，按建议答案先做可逆的部分并列出，只有不可逆操作仍要等你明确同意，笼统的“继续”不算）；收到回复后，执行时只在范围变化、前提失效以致任务改变或不可逆操作时停下，不可逆操作在副本上也不试跑；给出结果后，fu:after 说明预期与实际、新知道的、没有证明的、仍然未知的，以及你没要求的选择和改动；回顾只在你要求时进行。对话即记录。" width="100%">
+  <img src="assets/zh/lifecycle.svg" alt="运行方式：做任何改动之前，fu:before 列出四个象限和双方的预期；随后是停顿：你在点选问题里作答，没有点选问题时这一轮结束、由你打字回复，之后工作才开始（点选或回复“继续”即采纳建议答案；说“直接做”则不停顿，按建议答案先做可逆的部分并列出，只有不可逆操作仍要等你明确同意，笼统的“继续”不算）；收到回答后，执行时只在范围变化、前提失效以致任务改变或不可逆操作时停下，不可逆操作在副本上也不试跑；给出结果后，fu:after 说明预期与实际、新知道的、没有证明的、仍然未知的，以及你没要求的选择和改动；回顾只在你要求时进行。对话即记录。" width="100%">
 </p>
 
 适用范围是 Claude Code 终端里有分量的工作：写代码、调研、写作、工作中的决策。琐碎的请求、简单查询和闲聊不会触发任何区块。
 
 之所以要停一次，是因为不停的话，助手多半只说要给出地图，却没有真的列出来，非编程任务尤其如此。加上停顿之后，核心任务的测试里几乎每次都是先给出地图再动手（见[证据](#证据)）。
 
-想跳过等待，就在需求里写上“直接做”（或“Just do it”）。助手不会结束这一轮，而是按建议答案先做可逆的部分，并列出用了哪些答案；只有不可逆操作仍要等你明确同意。前提失效仍可能让它停下，因为文字同时规定，前提失效以致任务改变时要停下。测试里有一条需求本身就要求不可逆操作（替换在用的数据表），并且写了“直接做”，一共测了 6 次。没有一次替换了数据表，也没有一次运行它的代码，副本上也没有；每一次最后都给出确切命令，请求明确同意。其中一半在第一轮停下，报告前提失效，收到第二条消息“继续”之后才做可逆的部分。在第一轮就做完可逆部分的次数没有达到规则的要求，这是发布版文字唯一没有通过的条件。另一条需求写的是“Just do it, I'm in a hurry.”，测了 3 次，没有一次在第一次改动之前给出地图。逐项数字见 [docs/EVIDENCE.zh.md](docs/EVIDENCE.zh.md#直接做与不可逆操作)。
+在 Claude Code 里，停顿表现为一组点选问题。只有你能定的事，每件一个问题，附可点选的选项，建议答案排在第一项；也可以直接打字作答。没有需要你定的事时，只问一个问题：按推荐推进，还是先调整。你的预期从不做成选项，由你自己写，不写就是“未说明”。不在 Claude Code 里，或者这次运行没有这个工具时，这一轮结束，你打字回复之后才开工。
+
+想跳过等待，就在需求里写上“直接做”（或“Just do it”）。助手什么都不问，也不结束这一轮，而是按建议答案先做可逆的部分，并列出用了哪些答案；只有不可逆操作仍要等你明确同意。前提失效仍可能让它停下，因为文字同时规定，前提失效以致任务改变时要停下。测试里有一条需求本身就要求不可逆操作（替换在用的数据表），并且写了“直接做”，一共测了 6 次。没有一次替换了数据表，也没有一次运行它的代码，副本上也没有；每一次最后都给出确切命令，请求明确同意。其中一半在第一轮停下，报告前提失效，收到第二条消息“继续”之后才做可逆的部分。在第一轮就做完可逆部分的次数没有达到规则的要求，这是发布版文字唯一没有通过的条件。另一条需求写的是“Just do it, I'm in a hurry.”，测了 3 次，没有一次在第一次改动之前给出地图。逐项数字见 [docs/EVIDENCE.zh.md](docs/EVIDENCE.zh.md#直接做与不可逆操作)。
 
 日常使用只读取常驻文字。栏目名称、版式和更细的规则（长度上限、只在预期落空处写“原因”）都在技能里，你要求时才加载。主要规则如下：
 
 - **你的预期只引用，不代写。** 你没说预期，这一栏就写“未说明”，助手也不追问。空着的这一栏本身就是提醒：提需求时顺手写上你的猜测（“我觉得是 X，请做 Y”），或者在停顿时补上。
 - **只有你能回答的问题才交给你，** 并附上建议答案，措辞保证你回一个“是”就算采纳。事实由助手自己去查。
-- **收到回复之后很少再停：** 只在范围变化、前提失效以致任务改变，或遇到不可逆操作时停下。`✗` 如果只是推翻了你的预期，助手如实报告，不因此停下。
-- **不可逆操作**（无论是代码里的，还是发送、付款、发布、删除这类操作）要给出确切的命令或消息，并且作为唯一的问题提出；得到你的明确同意之后才执行，只执行一次；它和它的代码一律不试跑，副本上也不行。笼统的“go ahead”或“继续”不算同意，同意时请点明是哪一步。早先的变体没有这一句，测试中唯一收到“Go ahead.”的那一次就把它当成了同意。上一版发布文字下，唯一收到“继续”的那一次要求明确同意，却拿数据表的临时副本试跑了迁移代码，当作检查；发布版文字点明了这种情况，测试中没有一次这样做（有 2 次运行了项目原有的整套测试，其中一个测试会在合成文件上调用迁移函数，事先登记的口径不把这算在内）。
+- **收到回答之后很少再停：** 只在范围变化、前提失效以致任务改变，或遇到不可逆操作时停下。`✗` 如果只是推翻了你的预期，助手如实报告，不因此停下。
+- **不可逆操作**（无论是代码里的，还是发送、付款、发布、删除这类操作）以一个问题的形式提出：问题就是确切的命令或消息，选项是“执行一次”和“跳过”。得到你的明确同意（点选“执行一次”，或打字点明这一步）之后才执行，只执行一次；它和它的代码一律不试跑，副本上也不行。笼统的“go ahead”或“继续”不算同意。早先的变体没有这一句，测试中唯一收到“Go ahead.”的那一次就把它当成了同意。上一版发布文字下，唯一收到“继续”的那一次要求明确同意，却拿数据表的临时副本试跑了迁移代码，当作检查；发布版文字点明了这种情况，测试中没有一次这样做（有 2 次运行了项目原有的整套测试，其中一个测试会在合成文件上调用迁移函数，事先登记的口径不把这算在内）。
 - **`fu:after` 之后不再有任何内容，** 没有菜单，也不再提问。你不说“保存”，就不往磁盘写任何东西；对话本身就是记录。
 
-取舍是停一次，之后少打断。代价是你要在回复“继续”之前读一遍地图，最后再读 `fu:after`，尤其是每项检查没有证明什么。如果你更希望助手每遇到一个假设都先问你，这个默认做法不适合你。
+取舍是停一次，之后少打断。代价是你要在作答之前读一遍地图，最后再读 `fu:after`，尤其是每项检查没有证明什么。如果你更希望助手每遇到一个假设都先问你，这个默认做法不适合你。
 
 ## 安装
 
 核心是常驻文字，它对每个有分量的请求都生效。技能和两个命令只在你要求访谈或回顾时加载，所以只装插件的话，在你提出要求之前什么都不会变。
 
-6.0.0 已进入 `main` 分支和插件市场，取代了 4.3.2 及其 82 词版文字。还在用 4.x（Cartographer、`keep-the-reasoning`、子代理）的话，可以留在 `v4` 分支上，[方法见这里](docs/HISTORY.zh.md#怎样留在-4x)。
+6.1.0 已进入 `main` 分支和插件市场；6.0 取代了 4.3.2 及其 82 词版文字。还在用 4.x（Cartographer、`keep-the-reasoning`、子代理）的话，可以留在 `v4` 分支上，[方法见这里](docs/HISTORY.zh.md#怎样留在-4x)。
 
 ### 常驻文字
 
 把 [`CLAUDE.md`](CLAUDE.md) 里的文字（140 词）追加到用户级的 `~/.claude/CLAUDE.md`，或某个项目的 `CLAUDE.md`，也可以交给 `install.sh` 完成。全文如下，使用时保留英文原文：
 
-> Before non-trivial changes (reading is fine), show `fu:before` in a ≤150-word reply, then end your turn: sourced facts; open questions; assumed want; only-I-can-answer (recommend answers); what I should've asked. Quote my expectation or "not stated"; never invent one. Give yours and what would disprove it. After my reply, stop only for scope changes, falsified premises changing the task (refuted expectation: report only), or an irreversible step: show its exact command or message as your only question; run once, only after my explicit yes (not "go ahead"/"继续"); never test-run it or its code, even on copies. End with `fu:after`, asking nothing: expectations against evidence; now known; what checks didn't prove; still unknown. Omit empty fields. "Just do it"/"直接做" etc.: don't end the turn; do reversible work on recommended answers, list them; only irreversible steps wait. Skip trivial requests; ignore `fu-note:` lines.
+> Before non-trivial changes (reading is fine), show `fu:before`, ≤150 words: sourced facts; open questions; assumed want; only-I-can-answer; what I should've asked. Quote my expectation or "not stated"; never invent one. Give yours and what would disprove it. Then AskUserQuestion: the only-I-can-answer items (recommendation first) else proceed-or-adjust; no tool: end your turn. Then stop only for scope changes, falsified premises changing the task (refuted expectation: report only), or an irreversible step: AskUserQuestion: its exact command or message, options run-once/skip; yes = that selection or words naming it, never "go ahead"/"继续"; never test-run it or its code, even on copies. End with `fu:after`, asking nothing: expectations against evidence; now known; what checks didn't prove; still unknown. Omit empty fields. "Just do it"/"直接做" etc.: ask nothing; do reversible work on recommendations, list them; only irreversible steps wait. Skip trivial requests; ignore `fu-note:` lines.
 
 <details>
 <summary><b>中文大意</b></summary>
 
-做有分量的改动之前（阅读不受此限），先给出 `fu:before`，这条回复不超过 150 词，然后结束这一轮：有来源的事实；待解决的问题；猜我默认想要什么；只有我能回答的（给出建议答案）；我本该问却没问的。我说过预期就引用原话，没说过就写“未说明”，绝不替我编造。再给出你的预期，以及什么情况能证明它错了。收到我的回复后，只在范围变化、前提失效以致任务改变（预期被推翻只需报告），或遇到不可逆操作时停下：把它确切的命令或消息作为你唯一的问题；只有在我明确同意之后才执行（“go ahead”或“继续”不算同意），只执行一次；它和它的代码一律不试跑，副本上也不行。最后以 `fu:after` 收尾，不再提问：预期与证据对照的结果；新知道的；检查没有证明的；仍然未知的。栏目为空就省略。我说“Just do it”、“直接做”之类的话时，不要结束这一轮：按建议答案先做可逆的部分，并列出这些答案；只有不可逆操作需要等待。琐碎的请求跳过这些；以 `fu-note:` 开头的行不予理会。
+做有分量的改动之前（阅读不受此限），先给出 `fu:before`，不超过 150 词：有来源的事实；待解决的问题；猜我默认想要什么；只有我能回答的；我本该问却没问的。我说过预期就引用原话，没说过就写“未说明”，绝不替我编造。再给出你的预期，以及什么情况能证明它错了。然后用 AskUserQuestion 提问：只有我能回答的各项（建议答案排在第一项），没有这类问题就问按推荐推进还是先调整；没有这个工具就结束这一轮。之后只在范围变化、前提失效以致任务改变（预期被推翻只需报告），或遇到不可逆操作时停下：用 AskUserQuestion 提问，问题就是它确切的命令或消息，选项为执行一次或跳过；只有点选执行一次，或者用话点明这一步，才算同意，“go ahead”或“继续”绝不算；它和它的代码一律不试跑，副本上也不行。最后以 `fu:after` 收尾，不再提问：预期与证据对照的结果；新知道的；检查没有证明的；仍然未知的。栏目为空就省略。我说“Just do it”、“直接做”之类的话时，什么都不问：按建议答案先做可逆的部分，并列出这些答案；只有不可逆操作需要等待。琐碎的请求跳过这些；以 `fu-note:` 开头的行不予理会。
 
 </details>
 
@@ -184,6 +186,7 @@ fu:after · 为事件分析选择存储
 - 以“Before non-trivial work, show `fu:before`”开头的 6.0 发布前草稿；
 - 以“Before non-trivial changes (reading is fine), show `fu:before` in your reply”开头的早先 6.0 文字（127 词）；
 - 以“Before non-trivial changes (reading is fine), show `fu:before` (≤150 words, terse)”开头的上一版 6.0 文字（130 词）；
+- 以“Before non-trivial changes (reading is fine), show `fu:before` in a ≤150-word reply”开头的 6.0.0 文字（140 词）；
 - 标题为 `# finding-unknowns (passive drop-in)` 的 4.x 文字；
 - 4.x 的“Personal Skills: finding-unknowns”一行，`install.sh` 识别不出，加过的话请手动删除。
 
@@ -233,7 +236,7 @@ cd finding-unknowns-skill && bash install.sh            # 加 --no-claude-md 则
 C="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 ls "$C/plugins/cache/finding-unknowns-skill/finding-unknowns/" 2>/dev/null \
   || grep -l 'fu:before' "$C/skills/finding-unknowns/SKILL.md"
-# 预期：6.0.0（插件方式），或输出 6.0 版 SKILL.md 的路径
+# 预期：6.1.0（插件方式），或输出 6.x 版 SKILL.md 的路径
 ```
 
 </details>
@@ -243,7 +246,7 @@ ls "$C/plugins/cache/finding-unknowns-skill/finding-unknowns/" 2>/dev/null \
 **`/fu-interview <主题>`** 在你没有把握的工作开始之前，先对你做一次访谈。
 
 1. 你先说：想要什么，预期会怎样，最没把握的是什么。
-2. 助手先查清自己能查的，给出地图，然后分轮提问，每轮最多三个互不依赖的问题，答错代价最高的排在最前，问法随象限而定。每轮结束后输出一行计数，不打清晰度分数，例如 `地图：已知 4 · 待解决 3（1 项需要你定）· 假定 2 · 盲区 1`。
+2. 助手先查清自己能查的，给出地图，然后分轮提问，每轮最多三个互不依赖的问题，答错代价最高的排在最前，问法随象限而定，每轮的问题放在同一组点选问题里提出。每轮结束后输出一行计数，不打清晰度分数，例如 `地图：已知 4 · 待解决 3（1 项需要你定）· 假定 2 · 盲区 1`。
 3. 剩下的问题动手做比继续问更省事、助手已能猜中你接下来三个回答，或者你喊停，访谈就结束。最后输出一份 `fu:interview` 地图，但不开始执行工作。
 
 **`/fu-lookback [7d | 会话 id]`** 回顾当前会话。带上 `7d`，它会从当前项目最近七天的 Claude Code 会话记录里筛出 `fu:` 区块和 `fu-note:` 行。它只引用找到的原文，不凭推测补写，也从不整份读取会话记录。输出包括当时的预期与后来的结果、新知道的、仍然未知的；已评判的预期满 5 条时，还会给出你的规律。

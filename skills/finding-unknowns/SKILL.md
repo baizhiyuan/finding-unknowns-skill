@@ -7,7 +7,7 @@ metadata:
 
 # Finding Unknowns
 
-Keep the person's map of what they know and do not know visible; update it only on evidence.
+Keep the person's map of knowns and unknowns visible; update it only on evidence.
 
 - `/fu-interview`, "interview me", "采访我": run the Interview.
 - "What am I missing", "map the unknowns": one `fu:before` and a direct answer; no rounds.
@@ -18,8 +18,8 @@ but unsaid (taste, constraints, context); **UU** not known to ask.
 
 ## Rules that always hold
 
-- Facts are your job. Ask only what only they can answer, recommending an answer "yes" accepts.
-- Quote their expectation verbatim; never write one for them. Your guess at it goes under UK.
+- Facts are your job. Ask only what only they can answer, with a recommended answer.
+- Quote their expectation verbatim; never write one for them; your guess goes under UK.
 - Never manufacture entries. Omit an empty field, except `You expect`.
 - Explain only failed expectations, or when asked. Teach until they can predict
   the behaviour.
@@ -29,7 +29,7 @@ but unsaid (taste, constraints, context); **UU** not known to ask.
   `fu:after`, `fu:interview` or `fu:lookback`.
 - Silent on trivial requests, lookups and casual talk.
 - Header tokens stay literal; labels follow the person's language. Chinese:
-  你的预期、未说明、已知的已知·我依据的、已知的未知·待解决、我去查、需要你定、我建议、未知的已知·我猜你默认、未知的未知·你没问但要紧、我的预期、若……则我错了；
+  你的预期、未说明、已知的已知·我依据的、已知的未知·待解决、我去查、需要你定、我建议、怎么推进、按推荐推进、先调整、执行一次、跳过、未知的已知·我猜你默认、未知的未知·你没问但要紧、我的预期、若……则我错了；
   预期→实际、原因、新知道的、没有证明的、仍然未知、最省事的查法、替你定的、没选、若错；成立、部分成立、不成立、无法判断；已验证、有数据支持、推断、未检验；事后拟合、凭记忆；没有重要的未知项；
   地图（已知、待解决、需要你定、假定、盲区）、已做的决定、我据以推进的假设、改写后的需求；预期→结果、仍然未知（最早的在前）、你的规律、接下来值得弄懂的。
 
@@ -42,8 +42,8 @@ fu:before · {task}
   - {fact or belief} — {you said | file:line | source | assumed}
   - ✗ {belief the check contradicted} — {evidence}
 - KU · open
-  - {question} — I will find out by {how}
-  - {question} — needs you; I would pick {X} because {reason}
+  - {question} — I'll find out: {how}
+  - {question} — needs you; I'd pick {X}: {reason}
 - UK · I assume you want
   - {unstated preference or constraint} — {why I guess this}
 - UU · you did not ask, but it matters
@@ -52,15 +52,17 @@ fu:before · {task}
 ```
 
 At most 12 lines, three entries per field. If nothing is worth mapping: `fu:before · no
-significant unknowns`. Show it before any change (reading is fine), then end your turn. Their
-reply starts the work; a bare "go" accepts your recommendations. On "just do it", "直接做" etc.:
-show it, don't end the turn; do reversible work on recommended answers, list them; only
-irreversible steps wait.
+significant unknowns`. Show it before any change (reading is fine); then AskUserQuestion:
+one question per "needs you" entry, recommendation first; none, one proceed-or-adjust
+question. Never options for their expectation: it is typed or absent. No tool: end your
+turn; a bare "go" accepts your recommendations. On "just do it", "直接做" etc.: ask
+nothing; do reversible work on recommended answers, list them; only irreversible steps wait.
 
-After their reply, stop only for a scope change, a ✗ changing what was asked, or an
-irreversible step (exact command or message, as your only question; needs an explicit yes,
-not "go"/"继续"; run once; never test-run it or its code, even on copies). A ✗ refuting only
-their expectation is reported, not a stop.
+After the answers, stop only for a scope change, a ✗ changing what was asked, or an
+irreversible step: AskUserQuestion whose question is the exact command or message, options
+run once / skip; yes = that selection or typed words naming the step, never "go"/"继续";
+run once; never test-run it or its code, even on copies. A ✗ refuting only their
+expectation is reported, not a stop.
 
 ## After the work
 
@@ -96,10 +98,12 @@ inside noise is `can't tell`.
    - UK: two contrasting concrete options; which is closer, and what is wrong with the other?
    - UU: what an expert would ask, why it matters, your best answer.
    - At most one "what do you expect?" per round, first, no recommendation.
+   - Ask the round in one AskUserQuestion call, recommendation first; the UK pair as the
+     options; the expectation question typed, never options. No tool: number the questions.
 4. After each round: `Map: known {n} · open {n} ({n} needing you) · assumed {n} · blind spots {n}`
 5. Stop when the rest is cheaper to learn by doing, you can predict their next three
-   answers, or they say stop. After three rounds, say how many questions remain; ask
-   whether to continue. If two rounds move nothing, change the kind of question.
+   answers, or they say stop. After three rounds say how many remain and ask to continue.
+   If two rounds move nothing, change the kind of question.
 6. Print this; do not start the work:
 
 ```

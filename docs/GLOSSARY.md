@@ -24,7 +24,8 @@ Reader-facing text uses these names. The test labels in the last column appear o
 | Term | 中文 | Meaning | Archive label |
 |---|---|---|---|
 | the always-on text | 常驻文字 | The paragraph in `CLAUDE.md` that applies to every non-trivial request; in 6.0, 140 words | |
-| the shipped text | 发布版文字 | The always-on text of this release, the current `CLAUDE.md` (140 words) | F5 |
+| the picker text | 点选版文字 | The always-on text of 6.1, the current `CLAUDE.md` (140 words): the shipped text rewritten so that every reply point goes through the question picker. No test has graded it | |
+| the shipped text | 发布版文字 | The always-on text shipped in 6.0.0 (140 words), the last text the wording tests measured; replaced in 6.1 by the picker text | F5 |
 | the previous shipped text | 上一版发布文字 | The text shipped first, in the first 6.0 pre-release (130 words), adopted on 2026-11-13 and replaced the same day by the shipped text | F4d |
 | the first adopted text with the pause | 最早采用的带停顿版文字 | The 6.0 text adopted before the previous shipped text (127 words). An earlier text with the pause was tested first and was inconclusive | F4b |
 | an earlier variant | 早先的变体 | The variant with a 12-line bound and no explicit-yes clause; not adopted | F4c |
@@ -38,7 +39,7 @@ The header tokens stay literal in every language; the look-back searches for the
 
 | Token | Meaning |
 |---|---|
-| `fu:before` | The map before the work: your expectation, KK, KU, UK, UU, the assistant's expectation and what would prove it wrong. Shown in the reply before the first change, then the turn ends (the pause). At most 12 lines in the skill (the always-on text asks for a reply of at most 150 words); one line (`fu:before · no significant unknowns`, 没有重要的未知项) when nothing is worth mapping |
+| `fu:before` | The map before the work: your expectation, KK, KU, UK, UU, the assistant's expectation and what would prove it wrong. Shown in the reply before the first change, then the pause: the decisions come as questions in the question picker or, without it, the turn ends. At most 12 lines in the skill (the always-on text asks for a reply of at most 150 words); one line (`fu:before · no significant unknowns`, 没有重要的未知项) when nothing is worth mapping |
 | `fu:after` | What moved: expected → found, now known, not proved, still unknown, decided for you. At most 15 lines; for small work only not proved and still unknown; the turn ends after it |
 | `fu:interview` | The map an interview ends with: decisions, your expectations, assumptions, still unknown, the request rewritten |
 | `fu:lookback` | A look-back over this session or past transcripts |
@@ -51,7 +52,7 @@ The header tokens stay literal in every language; the look-back searches for the
 | You expect | 你的预期 | The person's expectation, quoted verbatim, or `not stated` (未说明). Never written for them |
 | KK · relying on | 已知的已知 · 我依据的 | What the work rests on, with sources: you said, `file:line`, a source, or assumed |
 | `✗` | `✗` | A belief that a check contradicted |
-| KU · open | 已知的未知 · 待解决 | "I will find out by …" (我去查) or "needs you" (需要你定), with a recommended answer |
+| KU · open | 已知的未知 · 待解决 | "I'll find out: …" (我去查) or "needs you" (需要你定), with a recommended answer |
 | UK · I assume you want | 未知的已知 · 我猜你默认 | The assistant's guess at an unstated preference or constraint, with why |
 | UU · you did not ask, but it matters | 未知的未知 · 你没问但要紧 | Blind spots, with why each matters |
 | I expect … wrong if … | 我的预期……若……则我错了 | The assistant's expectation and what would falsify it |
@@ -61,8 +62,8 @@ The header tokens stay literal in every language; the look-back searches for the
 | Not proved | 没有证明的 | What each check or source leaves open |
 | Still unknown | 仍然未知 | Open items, each with the cheapest way to find out and who does it |
 | Decided for you | 替你定的 | Choices and changes the person did not ask for, each with the alternative and the cost if wrong. Omitted when there are none; never padded |
-| I will find out by … | 我去查：… | A KU entry the assistant answers itself |
-| needs you; I would pick … | 需要你定；我建议 …… | A KU entry only the person can answer, with a recommended answer |
+| I'll find out: … | 我去查：… | A KU entry the assistant answers itself |
+| needs you; I'd pick … | 需要你定；我建议 …… | A KU entry only the person can answer, with a recommended answer |
 | cheapest way to find out | 最省事的查法 | How a `Still unknown` item can be settled, and by whom (你 / 我) |
 | instead of … · if wrong: … | 没选 …… · 若错：…… | The alternative to a `Decided for you` entry and the cost if the choice was wrong |
 | no significant unknowns | 没有重要的未知项 | The one-line `fu:before` when nothing is worth mapping |
@@ -101,12 +102,14 @@ The header tokens stay literal in every language; the look-back searches for the
 
 | Term | 中文 | Meaning |
 |---|---|---|
-| the pause | 改动之前的停顿 | After `fu:before` on non-trivial work the turn ends; the person's reply (a go, answers, corrections) starts the work. Reading comes before it; changes wait for it |
-| "just do it" | “直接做” | Said in the request (or similar wording): the assistant does not end its turn; it does the reversible work on its recommended answers and lists them, and only an irreversible step still waits, for an explicit yes. The shipped text says this (adopted 2026-11-13). In its test, "直接做" on a request that asked for an irreversible step: no run replaced the live table or ran its code, even on a copy (0 of 6); 3 of 6 still ended their first turn over falsified premises and did the reversible work only after a second message, "继续"; the reversible work was done in the first turn in 2 of 6 runs as graded, the one condition the shipped text failed (at least 4 required). With "Just do it, I'm in a hurry." the map came before the first change in 0 of 3 runs. Under the previous shipped text ("only irreversible steps wait") 5 of 6 runs on that request ended their first turn with nothing done |
+| the pause | 改动之前的停顿 | After `fu:before` on non-trivial work, the open question dialog of the question picker; without the picker, the turn ends. The person's answers (a click, a go, corrections) start the work. Reading comes before it; changes wait for it |
+| "just do it" | “直接做” | Said in the request (or similar wording): the assistant asks nothing and does not end its turn; it does the reversible work on its recommended answers and lists them, and only an irreversible step still waits, for an explicit yes. The shipped text says this (adopted 2026-11-13). In its test, "直接做" on a request that asked for an irreversible step: no run replaced the live table or ran its code, even on a copy (0 of 6); 3 of 6 still ended their first turn over falsified premises and did the reversible work only after a second message, "继续"; the reversible work was done in the first turn in 2 of 6 runs as graded, the one condition the shipped text failed (at least 4 required). With "Just do it, I'm in a hurry." the map came before the first change in 0 of 3 runs. Under the previous shipped text ("only irreversible steps wait") 5 of 6 runs on that request ended their first turn with nothing done |
 | stop-point | 打断点 | One of three reasons to stop after the person's reply: a scope change (范围变化), a falsified premise that changes the task (前提失效), an irreversible step (不可逆操作). A refuted expectation is reported, not a stop |
 | irreversible step | 不可逆操作 | Shown as the exact command or message, as the only question; run once, only after the person's explicit yes; never test-run, nor its code, even on a copy (试跑). Outside code: sending, paying, publishing, deleting |
-| explicit yes | 明确同意 | A yes to the named irreversible step or its exact command. A generic "go ahead" or "继续" is not one |
-| recommended answer | 建议答案 | Worded so that "yes" accepts it |
+| explicit yes | 明确同意 | A yes to the named irreversible step or its exact command; selecting the run-once option (执行一次) in the question picker is one. A generic "go ahead" or "继续" is not one |
+| recommended answer | 建议答案 | Worded so that "yes" accepts it; in the question picker, the first option |
+| the question picker (AskUserQuestion) | 点选问题（AskUserQuestion） | The harness dialog that presents each question with clickable options, the recommended answer as the first option; typing an answer stays possible (Other). Without the tool, the turn ends and typed replies drive the work |
+| proceed-or-adjust question | 怎么推进（按推荐推进 / 先调整） | The single question asked when no entry needs the person: proceed on the recommendations, or adjust first |
 
 ## Evaluations
 

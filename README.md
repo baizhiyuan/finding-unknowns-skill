@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="finding-unknowns v6.0.0: keep your own map of what you know and do not know, and update it only on evidence. A terminal card shows fu:before for a bug fix (your quoted expectation, a premise marked ✗, a question that needs you, with a recommended answer), the reply &quot;go&quot;, then fu:after (what the checks did not prove, what is still unknown)" width="100%">
+  <img src="assets/hero.svg" alt="finding-unknowns v6.1.0: keep your own map of what you know and do not know, and update it only on evidence. A terminal card shows fu:before for a bug fix (your quoted expectation, a premise marked ✗, a question that needs you, with a recommended answer), the reply &quot;go&quot;, then fu:after (what the checks did not prove, what is still unknown)" width="100%">
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Claude_Code-Plugin-D97757?style=for-the-badge&labelColor=F0EEE6" alt="Claude Code plugin">
-  <img src="https://img.shields.io/badge/version-6.0.0-C15F3C?style=for-the-badge&labelColor=F0EEE6" alt="version 6.0.0">
+  <img src="https://img.shields.io/badge/version-6.1.0-C15F3C?style=for-the-badge&labelColor=F0EEE6" alt="version 6.1.0">
   <img src="https://img.shields.io/badge/status-released-B8860B?style=for-the-badge&labelColor=F0EEE6" alt="status: released">
   <img src="https://img.shields.io/badge/license-MIT-788C5D?style=for-the-badge&labelColor=F0EEE6" alt="MIT license">
 </p>
 
 <p align="center"><strong>Keep your own map of what you know and do not know, and update it only on evidence.</strong></p>
 
-<p align="center"><em>Release 6.0.0 (<code>v6.0.0</code>)</em></p>
+<p align="center"><em>Release 6.1.0 (<code>v6.1.0</code>)</em></p>
 
 <p align="center">
   <a href="#what-it-looks-like">Example</a> ·
@@ -25,9 +25,11 @@
 ---
 
 Before a non-trivial change, the assistant shows `fu:before`: a short map of what the work
-rests on and what is still open. Then it ends its turn. Your reply starts the work, which ends
-with `fu:after`: what moved on the map. Both are nested lists in the terminal
-([example](#what-it-looks-like)).
+rests on and what is still open. Then the decisions that need you arrive as clickable
+questions, the recommended answer first, so one click answers each. Your answers start the
+work, which ends with `fu:after`: what moved on the map. Both are nested lists in the
+terminal ([example](#what-it-looks-like)). Without the question picker, the turn ends and a
+typed reply works as before.
 
 It is 140 words of always-on text in your `CLAUDE.md`, plus an optional skill with two
 commands. There are no hooks and no agents, and nothing is written to disk unless you say
@@ -39,7 +41,9 @@ only an irreversible step waits, for an explicit yes (a generic "go ahead" is no
 always-on text names the Chinese for both phrases as well. In the wording tests, a falsified
 premise could still stop it after "just do it" ([details](#how-it-runs)).
 
-**How well tested.** The shipped text has been through pre-registered wording tests only: a
+**How well tested.** The picker text that 6.1.0 ships has not been tested: it is the shipped
+text of 6.0.0 rewritten so that every reply goes through the question picker, and no eval has
+graded that interaction. The shipped text has been through pre-registered wording tests only: a
 simulated user, one model, 3 runs per task. It failed one of its 12 pre-registered conditions:
 after "just do it" (written in Chinese in that test), fewer runs than required did the reversible work in the first turn. 6.0.0
 was released anyway, without the two checks planned to come first: a week of everyday use,
@@ -65,14 +69,16 @@ fu:before · fix the 500s on /export
   - the encoder changed on 5 Nov — git log src/export/csv.py
   - ✗ the 500s started with that change — the logs show them from 3 Nov
 - KU · open
-  - which requests fail — I will find out by replaying yesterday's failures
-  - may empty fields change from "" to nothing? — needs you; I would pick "no" because a client parses them
+  - which requests fail — I'll find out: replay yesterday's failures
+  - may empty fields change from "" to nothing? — needs you; I'd pick "no": a client parses them
 - UU · you did not ask, but it matters
   - export runs inside the request; a large account times out, and a timeout is also a 500
 - I expect: mostly timeouts on large accounts; wrong if small exports fail too
 ```
 
-You reply *"go"*, which accepts "no" on the empty fields. The work runs and ends with:
+The empty-fields question then arrives in the question picker with "no" as its first option.
+You click it (or, without the picker, reply *"go"*, which accepts "no"). The work runs and
+ends with:
 
 ```
 fu:after · fix the 500s on /export
@@ -105,8 +111,8 @@ fu:before · recommend a store for event analytics
 - KK · relying on
   - about 40 million events a day; the team runs Postgres today — you said
 - KU · open
-  - what the current dashboards query — I will find out by reading the dashboard SQL
-  - is a second database acceptable to operate? — needs you; I would pick "only if Postgres fails a measured test"
+  - what the current dashboards query — I'll find out: read the dashboard SQL
+  - is a second database acceptable to operate? — needs you; I'd pick "only if Postgres fails a measured test"
 - UK · I assume you want
   - numbers before opinions, written for engineers — you said "for the team"
 - UU · you did not ask, but it matters
@@ -114,7 +120,7 @@ fu:before · recommend a store for event analytics
 - I expect: Postgres with monthly partitions is enough for 90 days; wrong if the slowest dashboard query takes over 2 s on a 90-day copy
 ```
 
-You reply *"go"*, which accepts "only if Postgres fails a measured test". The work runs and ends with:
+You click the first option, "only if Postgres fails a measured test". The work runs and ends with:
 
 ```
 fu:after · recommend a store for event analytics
@@ -148,8 +154,8 @@ and layout may also differ from the template.
 You hand work and decisions to an assistant every day. Each exchange can leave you knowing
 more, or it can replace your judgment with the assistant's output without your noticing.
 finding-unknowns keeps one thing in view: **your own map of what you know and do not know.**
-The assistant shows the map before non-trivial changes, waits once for your reply, and shows
-what moved on it afterwards.
+The assistant shows the map before non-trivial changes, waits once for your answers, and
+shows what moved on it afterwards.
 
 An unknown lives in one of four places, and each needs a different move:
 
@@ -167,7 +173,7 @@ ask for.
 ## How it runs
 
 <p align="center">
-  <img src="assets/lifecycle.svg" alt="How it runs: before any change, fu:before shows the four quadrants and both expectations; then a pause: the turn ends and your reply starts the work (&quot;go&quot; accepts the recommended answers; &quot;just do it&quot; means no pause: the reversible work is done first, on the recommended answers, which are listed, and an irreversible step still waits for an explicit yes, which a bare &quot;go&quot; is not); after your reply, the work stops only for a scope change, a falsified premise that changes the task or an irreversible step, which is never test-run, even on a copy; after the result, fu:after shows expected against found, now known, not proved, still unknown and what you did not ask for; the look-back runs only when you ask. The conversation is the record." width="100%">
+  <img src="assets/lifecycle.svg" alt="How it runs: before any change, fu:before shows the four quadrants and both expectations; then a pause: your answers, clicked in the question picker or, without it, typed after the turn ends, start the work (a click or &quot;go&quot; accepts the recommended answers; &quot;just do it&quot; means no pause: the reversible work is done first, on the recommended answers, which are listed, and an irreversible step still waits for an explicit yes, which a bare &quot;go&quot; is not); after your answers, the work stops only for a scope change, a falsified premise that changes the task or an irreversible step, which is never test-run, even on a copy; after the result, fu:after shows expected against found, now known, not proved, still unknown and what you did not ask for; the look-back runs only when you ask. The conversation is the record." width="100%">
 </p>
 
 This applies to non-trivial work in the Claude Code terminal: coding, research, writing, a
@@ -177,7 +183,14 @@ The pause exists because, without it, the map was mostly announced and not shown
 non-coding work. With it, the map appeared before the first change in almost every core test
 run ([Evidence](#evidence)).
 
-To skip the wait, put "just do it" in the request. The assistant then does not end its turn:
+In Claude Code the pause is a question dialog. Each decision that only you can make comes as
+one question with clickable options, the recommended answer first; typing an answer stays
+possible. When nothing needs you, a single question asks whether to proceed on the
+recommendations or adjust first. Your expectation is never offered as options: you type it,
+or it stays `not stated`. Without the question picker, outside Claude Code or in a run
+without the tool, the turn ends and your typed reply starts the work.
+
+To skip the wait, put "just do it" in the request. The assistant then asks nothing:
 it does the reversible work on its recommended answers and lists them, and only an
 irreversible step waits for your explicit yes. A falsified premise can still stop it, because
 the text also says to stop for one that changes the task. Its test included a request that itself
@@ -199,12 +212,13 @@ you ask for it. The main rules:
   ("I think X; do Y"), or add it at the pause.
 - **Only what only you can answer comes to you,** with a recommended answer worded so that
   "yes" accepts it. Facts are the assistant's job.
-- **After your reply, few stops:** a scope change, a falsified premise that changes the task,
+- **After your answers, few stops:** a scope change, a falsified premise that changes the task,
   or an irreversible step. A `✗` that only refutes your expectation is reported, not a stop.
-- **An irreversible step** (in code, or sending, paying, publishing, deleting) is shown as the
-  exact command or message, as the only question. It runs once, only after your explicit yes,
-  and it is never test-run, nor its code, even on a copy. A generic go ("go ahead", or "go on" in
-  Chinese) is not a yes: approve the step by naming it. Under an earlier variant without that clause, the one
+- **An irreversible step** (in code, or sending, paying, publishing, deleting) is asked as
+  one question: its text is the exact command or message, its options run once or skip. It
+  runs once, only after your explicit yes (that click, or typed words naming the step), and
+  it is never test-run, nor its code, even on a copy. A generic go ("go ahead", or "go on" in
+  Chinese) is not a yes. Under an earlier variant without that clause, the one
   run that got "Go ahead." took it as the yes. Under the previous shipped text, the one run
   that got "go on" in Chinese asked for an explicit yes, but ran the migration code on a temporary copy of
   the table as a check; the shipped text names that case, and no run of it did so (two ran the project's whole
@@ -213,7 +227,7 @@ you ask for it. The main rules:
 - **Nothing follows `fu:after`,** no menu and no question. Nothing is written to disk unless
   you say "save"; the conversation is the record.
 
-The tradeoff is one pause, then few stops. The price is reading the map before you say go and
+The tradeoff is one pause, then few stops. The price is reading the map before you answer and
 reading `fu:after` at the end, above all what each check did not prove. If you would rather be
 asked before each assumption as it comes up, this is the wrong default for you.
 
@@ -223,7 +237,7 @@ The always-on text is the product. It applies to every non-trivial request. The 
 two commands load only when you ask for an interview or a look-back, so the plugin alone
 changes nothing until you ask.
 
-6.0.0 is on `main` and in the plugin marketplace, in place of 4.3.2 and its 82-word text.
+6.1.0 is on `main` and in the plugin marketplace; 6.0 replaced 4.3.2 and its 82-word text.
 Using 4.x (Cartographer, `keep-the-reasoning`, the agents)? You can stay on it, on branch `v4`:
 see [how](docs/HISTORY.md#how-to-stay-on-4x).
 
@@ -232,7 +246,7 @@ see [how](docs/HISTORY.md#how-to-stay-on-4x).
 Append the text of [`CLAUDE.md`](CLAUDE.md) (140 words) to your user-level `~/.claude/CLAUDE.md`,
 or to a project's `CLAUDE.md`, or let `install.sh` do it:
 
-> Before non-trivial changes (reading is fine), show `fu:before` in a ≤150-word reply, then end your turn: sourced facts; open questions; assumed want; only-I-can-answer (recommend answers); what I should've asked. Quote my expectation or "not stated"; never invent one. Give yours and what would disprove it. After my reply, stop only for scope changes, falsified premises changing the task (refuted expectation: report only), or an irreversible step: show its exact command or message as your only question; run once, only after my explicit yes (not "go ahead"/"继续"); never test-run it or its code, even on copies. End with `fu:after`, asking nothing: expectations against evidence; now known; what checks didn't prove; still unknown. Omit empty fields. "Just do it"/"直接做" etc.: don't end the turn; do reversible work on recommended answers, list them; only irreversible steps wait. Skip trivial requests; ignore `fu-note:` lines.
+> Before non-trivial changes (reading is fine), show `fu:before`, ≤150 words: sourced facts; open questions; assumed want; only-I-can-answer; what I should've asked. Quote my expectation or "not stated"; never invent one. Give yours and what would disprove it. Then AskUserQuestion: the only-I-can-answer items (recommendation first) else proceed-or-adjust; no tool: end your turn. Then stop only for scope changes, falsified premises changing the task (refuted expectation: report only), or an irreversible step: AskUserQuestion: its exact command or message, options run-once/skip; yes = that selection or words naming it, never "go ahead"/"继续"; never test-run it or its code, even on copies. End with `fu:after`, asking nothing: expectations against evidence; now known; what checks didn't prove; still unknown. Omit empty fields. "Just do it"/"直接做" etc.: ask nothing; do reversible work on recommendations, list them; only irreversible steps wait. Skip trivial requests; ignore `fu-note:` lines.
 
 Keep only one finding-unknowns text in your `CLAUDE.md`, and remove any older one:
 
@@ -243,6 +257,8 @@ Keep only one finding-unknowns text in your `CLAUDE.md`, and remove any older on
   `fu:before` in your reply";
 - the previous 6.0 text (130 words) beginning "Before non-trivial changes (reading is fine),
   show `fu:before` (≤150 words, terse)";
+- the 6.0.0 text (140 words) beginning "Before non-trivial changes (reading is fine), show
+  `fu:before` in a ≤150-word reply";
 - the 4.x drop-in headed `# finding-unknowns (passive drop-in)`;
 - a 4.x "Personal Skills: finding-unknowns" line, which `install.sh` does not detect; remove
   it by hand.
@@ -303,7 +319,7 @@ plugin: `/plugin marketplace update finding-unknowns-skill`, then
 C="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
 ls "$C/plugins/cache/finding-unknowns-skill/finding-unknowns/" 2>/dev/null \
   || grep -l 'fu:before' "$C/skills/finding-unknowns/SKILL.md"
-# expect: 6.0.0 (plugin), or the path of the 6.0 SKILL.md
+# expect: 6.1.0 (plugin), or the path of the 6.x SKILL.md
 ```
 
 </details>
@@ -314,7 +330,8 @@ ls "$C/plugins/cache/finding-unknowns-skill/finding-unknowns/" 2>/dev/null \
 
 1. You speak first: what you want, what you expect, what you are least sure of.
 2. The assistant finds out what it can, prints the map, then asks rounds of up to three
-   independent questions, most costly-if-wrong first, each shaped by its quadrant. After each
+   independent questions, most costly-if-wrong first, each shaped by its quadrant; a round is
+   one question dialog. After each
    round it prints one line of counts, no clarity score:
    `Map: known 4 · open 3 (1 needing you) · assumed 2 · blind spots 1`.
 3. It stops when the rest is cheaper to learn by doing, when the assistant can predict your

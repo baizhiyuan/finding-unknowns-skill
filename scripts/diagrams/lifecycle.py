@@ -31,23 +31,24 @@ def rows(f, x, items, y0=286, step=46, hot=()):
 def lifecycle(zh: bool) -> str:
     T = (lambda en, cn: cn) if zh else (lambda en, cn: en)
     f = Fig(1200, 680, T("How finding-unknowns runs", "finding-unknowns 的运行方式"),
-            T("Before non-trivial changes the assistant shows the map (fu:before), then the turn ends: a pause until "
-              "you reply. \"go\" accepts the recommended answers; corrections change the plan. \"just do it\" skips the "
+            T("Before non-trivial changes the assistant shows the map (fu:before), then a pause: its decisions arrive "
+              "as clickable questions, the recommended answer first (without the question picker the turn ends until "
+              "you reply, and \"go\" accepts the recommended answers); corrections change the plan. \"just do it\" skips the "
               "wait: it does the reversible work on the recommended answers and lists them; only irreversible steps "
               "still wait. Then it works, stops only for a scope change, a falsified "
-              "premise that changes the task or an irreversible step, which runs only after an explicit yes (a bare "
-              "\"go\" is not one) and is never test-run, even on a copy, and shows what moved (fu:after). The look-back runs only when you ask. Nothing is written to disk unless you say \"save\".",
-              "除琐碎请求外，助手在做改动之前先列出地图（fu:before），然后结束这一轮，等你回复。回复“继续”即采纳建议答案，"
-              "回复纠正则计划随之调整。说“直接做”则不结束这一轮，按建议答案先做可逆的部分并列出，只有不可逆操作仍要等待。之后开始执行，"
-              "只在范围变化、前提失效以致任务改变或不可逆操作时停下，不可逆操作要等你明确同意才执行（笼统的“继续”不算），副本上也不试跑，"
+              "premise that changes the task or an irreversible step, which runs only after an explicit yes (selecting "
+              "its run-once option, or words naming it; a bare \"go\" is not one) and is never test-run, even on a copy, and shows what moved (fu:after). The look-back runs only when you ask. Nothing is written to disk unless you say \"save\".",
+              "除琐碎请求外，助手在做改动之前先列出地图（fu:before），然后停顿：需要你定的事以点选问题的形式出现，建议答案排在第一项"
+              "（没有点选问题时，这一轮结束，等你回复，回复“继续”即采纳建议答案）；回复纠正则计划随之调整。说“直接做”则不结束这一轮，按建议答案先做可逆的部分并列出，只有不可逆操作仍要等待。之后开始执行，"
+              "只在范围变化、前提失效以致任务改变或不可逆操作时停下，不可逆操作要等你明确同意才执行（点选“执行一次”或点明这一步才算，笼统的“继续”不算），副本上也不试跑，"
               "最后说明地图上的变化（fu:after）。回顾只在你要求时进行。"
               "你不说“保存”，什么都不写入磁盘。"), zh)
     f.header(T("Map, your reply, then what moved", "先列地图，等你回复，再说明变化"),
              T("The first four steps run on every non-trivial request; the look-back runs only when you ask.",
                "前四步每次请求都执行，琐碎请求除外；回顾只在你要求时进行。"))
-    pills = T([(0, "YOU · say your guess"), (1, "YOU · go or corrections"),
+    pills = T([(0, "YOU · say your guess"), (1, "YOU · click or correct"),
                (3, "YOU · read what is not proved"), (4, "YOU · ask; add fu-note:")],
-              [(0, "你：在需求里写上猜测"), (1, "你：回复“继续”或纠正"),
+              [(0, "你：在需求里写上猜测"), (1, "你：点选或纠正"),
                (3, "你：先看“没有证明的”"), (4, "你：提出要求；随时写 fu-note:")])
     for i, label in pills:
         pw = round(tw(label, 12, mono=True) + 48)
@@ -62,8 +63,8 @@ def lifecycle(zh: bool) -> str:
         f.line(cx, 178, cx, TOP, INK, 1.5, "3 3")
     # the tab says when, the title says what: neither repeats the other
     cols = [(T("THE MAP", "地图"), "fu:before", T("before any change", "改动之前"), ORG),
-            (T("PAUSE", "停顿"), "", T("the turn ends", "这一轮结束"), INK),
-            (T("WORK", "执行"), "", T("after your reply", "你回复后"), GRN),
+            (T("PAUSE", "停顿"), "", T("you answer", "等你回答"), INK),
+            (T("WORK", "执行"), "", T("after your answers", "你回答后"), GRN),
             (T("WHAT MOVED", "变化"), "fu:after", T("after the result", "给出结果后"), ORG),
             (T("LOOK-BACK", "回顾"), "/fu-lookback", T("when you ask", "你要求时"), SAND)]
     band = 24
@@ -94,10 +95,10 @@ def lifecycle(zh: bool) -> str:
     f.text(x + 18, 516, T("mine, and what would disprove it", "我的判断，以及什么能证明它错"), 12, SUB, SANS)
     # the pause: its own gate between BEFORE and WORK
     x = XS[1]
-    for k, line in enumerate(T(["Your reply starts", "the work."], ["你回复之后，", "工作才开始。"])):
+    for k, line in enumerate(T(["Your answers start", "the work."], ["你回答之后，", "工作才开始。"])):
         f.text(x + 18, 280 + k * 19, line, 14, INK, SANS, "600")
     f.rect(x + 12, 328, GATE - 24, 70, "#FFFFFF", GRN, 1.2, 10)
-    f.text(x + 24, 348, T("\"go\"", "回复“继续”"), 13, GRN, SANS, "700")
+    f.text(x + 24, 348, T("click or \"go\"", "点选或回复“继续”"), 13, GRN, SANS, "700")
     for k, line in enumerate(T(["accepts the", "recommended answers"], ["即采纳", "建议答案"])):
         f.text(x + 24, 367 + k * 17, line, 12, SUB, SANS)
     # "just do it": no end of turn; the reversible work first; only irreversible steps wait (CLAUDE.md)

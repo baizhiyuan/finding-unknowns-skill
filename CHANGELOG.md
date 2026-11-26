@@ -4,6 +4,42 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.1.0] - 2026-11-26
+
+Every reply point moves to Claude Code's question picker (`AskUserQuestion`): clickable
+options, the recommended answer first. Typed replies remain the fallback, and the only path
+outside Claude Code or wherever the tool is unavailable. **This is a behaviour change, and it
+is unmeasured: no test or eval has graded the picker text or the click interaction.** The
+wording-test results in `docs/EVIDENCE.md` describe the 6.0.0 text (F5) only.
+
+### Changed
+- **`CLAUDE.md` is rewritten (140 words), the picker text.** After `fu:before` it no longer
+  ends the turn: it asks the only-I-can-answer items through `AskUserQuestion`, recommendation
+  first, or, when none needs the person, one proceed-or-adjust question; without the tool it
+  ends the turn as before. An irreversible step is asked as one question whose text is its
+  exact command or message, with the options run once / skip; the yes is that selection or
+  words naming the step, never "go ahead"/"继续". Under "just do it"/"直接做" it asks nothing.
+  Everything else (stop-points, never test-running, `fu:after` asking nothing, omitted empty
+  fields, `fu-note:`) is unchanged in meaning.
+- **`skills/finding-unknowns/SKILL.md` follows it:** one question per "needs you" entry,
+  recommendation first, or one proceed-or-adjust question; the person's expectation is never
+  offered as options (typed or absent); the irreversible-step question with run once / skip;
+  each interview round asked in one `AskUserQuestion` call, the UK pair as the options, the
+  expectation question typed, numbered questions without the tool. Chinese labels added:
+  怎么推进、按推荐推进、先调整、执行一次、跳过. To make room, six sentences were shortened
+  without a change of behaviour, including two template entries: "I'll find out: {how}" and
+  "needs you; I'd pick {X}: {reason}" (the Chinese labels are unchanged). **The `SKILL.md`
+  budget rises from 1,150 to 1,200 words** (`scripts/validate.py`, `AGENTS.md`,
+  `CONTRIBUTING.md`); it is 1,193 words.
+- **`docs/GLOSSARY.md`:** new terms the picker text (点选版文字), the question picker
+  (点选问题) and the proceed-or-adjust question (怎么推进); the pause, explicit yes,
+  recommended answer, "just do it", `fu:before` and the two KU template entries updated. "The
+  shipped text" now names the 6.0.0 text (F5), the last one the wording tests measured.
+- **READMEs, diagrams, manifests:** the reply flow is described with the question picker and
+  the typed fallback, and the picker text is stated untested near the top. The lifecycle
+  diagram (pause, work tab, reply pill) follows the picker; the hero diagrams show v6.1.0.
+  Version 6.1.0 in `plugin.json`, `marketplace.json` and the badges.
+
 ## [6.0.0] - 2026-11-16
 
 A redesign from first principles. 6.0 is three things and no machinery: an always-on text,
@@ -1131,6 +1167,7 @@ transparency machinery (from oh-my-claudecode), re-based on the four quadrants:
 - Initial release: single skill covering eight techniques for surfacing unknowns before,
   during, and after implementation, with an installer and MIT license.
 
+[6.1.0]: https://github.com/baizhiyuan/finding-unknowns-skill/compare/v6.0.0...v6.1.0
 [6.0.0]: https://github.com/baizhiyuan/finding-unknowns-skill/compare/v4.3.2...v6.0.0
 [4.3.2]: https://github.com/baizhiyuan/finding-unknowns-skill/releases/tag/v4.3.2
 [4.3.1]: https://github.com/baizhiyuan/finding-unknowns-skill/releases/tag/v4.3.1

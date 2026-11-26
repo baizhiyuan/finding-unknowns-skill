@@ -37,7 +37,7 @@ DOCS += sorted(str(Path(p).relative_to(ROOT)) for p in glob.glob(str(ROOT / "doc
                + glob.glob(str(ROOT / "docs/evals/*/PLAN.md")))
 # The shipped plugin: nothing else may appear under skills/, commands/ or agents/.
 SHIPPED = {"skills/finding-unknowns/SKILL.md", "commands/fu-interview.md", "commands/fu-lookback.md"}
-WORD_LIMITS = {"CLAUDE.md": 140, "skills/finding-unknowns/SKILL.md": 1150}
+WORD_LIMITS = {"CLAUDE.md": 140, "skills/finding-unknowns/SKILL.md": 1200}
 COMMAND_BODY_LIMIT = 40
 HEADERS = ("fu:before", "fu:after", "fu:interview", "fu:lookback", "fu-note:")
 CJK = re.compile(r"[一-鿿　-〿＀-￯]")   # ideographs + CJK/full-width punctuation
